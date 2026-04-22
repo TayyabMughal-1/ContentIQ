@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Documentation — ContentIQ</title>
+<meta name="description" content="Complete documentation for ContentIQ Chrome extension. Installation, API setup, features guide and CMS integration."/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div><div class="cursor-trail" id="cursorTrail"></div>
+<nav class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-cube">IQ</div><span>Content<strong>IQ</strong></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a><a href="features.html" class="nav-link">Features</a>
+      <a href="pricing.html" class="nav-link">Pricing</a><a href="blog.html" class="nav-link">Blog</a>
+      <a href="docs.html" class="nav-link active">Docs</a><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta"><a href="index.html#install" class="btn-nav">Get Extension — Free</a></div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero" style="padding-bottom:40px;">
+  <div class="section-label">DOCUMENTATION</div>
+  <h1>Getting Started with<br/><em>ContentIQ</em></h1>
+  <p>Everything you need to install, configure, and get the most from ContentIQ.</p>
+</div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="docs-layout">
+
+      <!-- Sidebar -->
+      <div class="docs-sidebar">
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Getting Started</div>
+          <a href="#install" class="docs-nav-link active">Installation</a>
+          <a href="#apikey" class="docs-nav-link">API Key Setup</a>
+          <a href="#first-audit" class="docs-nav-link">Your First Audit</a>
+        </div>
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Features</div>
+          <a href="#keyword" class="docs-nav-link">Keyword Analysis</a>
+          <a href="#readability" class="docs-nav-link">Readability</a>
+          <a href="#eeat" class="docs-nav-link">E-E-A-T Signals</a>
+          <a href="#technical" class="docs-nav-link">Technical SEO</a>
+          <a href="#nlp" class="docs-nav-link">NLP Keywords</a>
+        </div>
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">CMS Integration</div>
+          <a href="#cms-overview" class="docs-nav-link">Overview</a>
+          <a href="#strapi" class="docs-nav-link">Strapi Setup</a>
+          <a href="#wordpress" class="docs-nav-link">WordPress</a>
+          <a href="#contentful" class="docs-nav-link">Contentful</a>
+        </div>
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Advanced</div>
+          <a href="#scoring" class="docs-nav-link">Scoring System</a>
+          <a href="#faq" class="docs-nav-link">FAQ</a>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="docs-content">
+
+        <h2 id="install">Installation</h2>
+        <p>ContentIQ is a Chrome extension. It works directly in your browser — no account needed to get started.</p>
+        <div class="callout"><p>💡 ContentIQ requires Google Chrome or any Chromium-based browser (Edge, Brave, Arc).</p></div>
+        <h3>Step 1: Add to Chrome</h3>
+        <p>Visit the Chrome Web Store and click <strong>"Add to Chrome"</strong>. Once installed, you'll see the ContentIQ icon (🔍) in your extensions toolbar.</p>
+        <h3>Step 2: Pin the Extension</h3>
+        <p>Click the puzzle icon in Chrome's toolbar → find ContentIQ → click the pin icon to keep it visible.</p>
+
+        <h2 id="apikey">API Key Setup</h2>
+        <p>ContentIQ uses the <strong>Groq API</strong> for AI-powered analysis. Groq offers a generous free tier with no credit card required — perfect for getting started.</p>
+        <h3>Getting Your Free Groq API Key</h3>
+        <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <li style="color:var(--muted);font-size:15px;">Go to <a href="https://console.groq.com/keys" style="color:var(--accent);">console.groq.com/keys</a></li>
+          <li style="color:var(--muted);font-size:15px;">Sign up with your Google account (free)</li>
+          <li style="color:var(--muted);font-size:15px;">Click <strong>"Create API Key"</strong></li>
+          <li style="color:var(--muted);font-size:15px;">Copy your key — it starts with <code class="inline-code">gsk_...</code></li>
+        </ol>
+        <h3>Entering Your Key</h3>
+        <p>Click the ContentIQ icon → paste your <code class="inline-code">gsk_...</code> key → click <strong>"Save & Continue"</strong>. Your key is stored only in your browser's local storage.</p>
+        <div class="callout warn"><p>⚠️ Never share your API key. ContentIQ stores it locally and never sends it to our servers.</p></div>
+
+        <h2 id="first-audit">Your First Audit</h2>
+        <p>Once your API key is set up:</p>
+        <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <li style="color:var(--muted);font-size:15px;">Navigate to any webpage you want to audit</li>
+          <li style="color:var(--muted);font-size:15px;">Click the ContentIQ 🔍 icon in your toolbar</li>
+          <li style="color:var(--muted);font-size:15px;">Type your <strong>target keyword</strong> (the keyword you want that page to rank for)</li>
+          <li style="color:var(--muted);font-size:15px;">Click <strong>"⚡ Audit"</strong></li>
+          <li style="color:var(--muted);font-size:15px;">Review your results across 8 dimensions</li>
+        </ol>
+
+        <h2 id="keyword">Keyword Analysis</h2>
+        <p>ContentIQ checks every SEO-critical location for your keyword using <strong>exact string matching</strong> — not AI estimation. This means the results are 100% accurate.</p>
+        <h3>What We Check</h3>
+        <ul>
+          <li>Title tag (document.title)</li>
+          <li>H1 tag(s)</li>
+          <li>Meta description</li>
+          <li>First 100 words of main content</li>
+          <li>H2 subheadings</li>
+          <li>URL slug</li>
+        </ul>
+        <h3>Keyword Density Formula</h3>
+        <div class="code-block">density = (keyword_occurrences / total_word_count) × 100
+ideal_range = 0.5% – 2.5%
+overstuffed = > 2.5% (may trigger penalty)</div>
+        <p>For multi-word keywords, we use a sliding window algorithm to count exact phrase occurrences.</p>
+
+        <h2 id="eeat">E-E-A-T Signals</h2>
+        <p>ContentIQ uses <strong>8 detection strategies</strong> to find author information, solving the common problem of missed author detection on pages with linked author profiles.</p>
+        <h3>Detection Methods (in priority order)</h3>
+        <ol style="padding-left:20px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+          <li style="color:var(--muted);font-size:14px;"><code class="inline-code">a[rel="author"]</code> — Linked author profile pages</li>
+          <li style="color:var(--muted);font-size:14px;">JSON-LD schema <code class="inline-code">author.name</code> field</li>
+          <li style="color:var(--muted);font-size:14px;"><code class="inline-code">meta[name="author"]</code> tag</li>
+          <li style="color:var(--muted);font-size:14px;"><code class="inline-code">[itemprop="author"]</code> microdata</li>
+          <li style="color:var(--muted);font-size:14px;">CSS class patterns (.author-name, .byline, .post-author)</li>
+          <li style="color:var(--muted);font-size:14px;">Text pattern scan ("By John Smith", "Written by")</li>
+          <li style="color:var(--muted);font-size:14px;"><code class="inline-code">aria-label</code> author attributes</li>
+          <li style="color:var(--muted);font-size:14px;">Generic byline elements (.byline, .author)</li>
+        </ol>
+
+        <h2 id="cms-overview">CMS Integration Overview</h2>
+        <p>ContentIQ works on any published webpage. For CMS users, you can use ContentIQ during content creation by previewing your post and auditing the preview URL, or after publishing.</p>
+        <p>For teams who want to integrate SEO checks into their editorial workflow, we recommend using <strong>Strapi</strong> (free, self-hosted) as a headless CMS with a custom SEO checklist field.</p>
+
+        <h2 id="strapi">Strapi CMS Integration</h2>
+        <p>Strapi is a free, open-source headless CMS. You can self-host it and add custom SEO fields to track ContentIQ scores for your content.</p>
+        <h3>1. Install Strapi</h3>
+        <div class="code-block">npx create-strapi-app@latest my-project --quickstart
+cd my-project
+npm run develop</div>
+        <h3>2. Create a Blog Post Content Type</h3>
+        <p>In Strapi Admin → Content-Type Builder → Create new collection type: <code class="inline-code">BlogPost</code></p>
+        <p>Add these fields:</p>
+        <div class="code-block">title          → Text (required)
+slug           → UID (from title)
+content        → Rich Text
+metaTitle      → Text
+metaDescription→ Text (max 160 chars)
+targetKeyword  → Text
+seoScore       → Number (integer)
+seoNotes       → JSON (store ContentIQ results)</div>
+        <h3>3. Track ContentIQ Results</h3>
+        <p>After running a ContentIQ audit, note your overall score and paste key findings into the <code class="inline-code">seoNotes</code> JSON field. This creates an audit trail for your content.</p>
+        <div class="callout"><p>💡 <strong>Pro tip:</strong> Set a rule that content can only be published when <code class="inline-code">seoScore ≥ 70</code>. This enforces SEO quality across your team.</p></div>
+
+        <h2 id="wordpress">WordPress Integration</h2>
+        <p>For WordPress sites, install the <strong>Custom Fields</strong> plugin (ACF Free) and add an SEO Score field to your post type. Run ContentIQ on your preview URL before publishing.</p>
+        <h3>Recommended Workflow</h3>
+        <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+          <li style="color:var(--muted);font-size:15px;">Draft your post in WordPress</li>
+          <li style="color:var(--muted);font-size:15px;">Click "Preview" to open the preview URL</li>
+          <li style="color:var(--muted);font-size:15px;">Run ContentIQ audit on the preview page</li>
+          <li style="color:var(--muted);font-size:15px;">Fix any HIGH priority issues</li>
+          <li style="color:var(--muted);font-size:15px;">Publish only when score ≥ 70</li>
+        </ol>
+
+        <h2 id="contentful">Contentful Integration</h2>
+        <p>Contentful supports custom App Framework extensions. You can embed ContentIQ results as a sidebar widget in your Contentful space using their App SDK.</p>
+        <p>For the free plan, use the same preview URL workflow as WordPress — preview your entry, audit with ContentIQ, fix issues, then publish.</p>
+
+        <h2 id="scoring">Scoring System</h2>
+        <p>ContentIQ's overall score is a weighted average of 7 dimensions. All dimension scores are computed locally from page data — no AI guessing involved in the scores.</p>
+        <div class="code-block">Overall = (keyword × 0.22) + (readability × 0.15) +
+          (eeat × 0.18) + (structure × 0.15) +
+          (uniqueness × 0.10) + (nlp × 0.10) +
+          (technical × 0.10)
+
+Score Labels:
+85-100 → Excellent
+70-84  → Good
+55-69  → Average
+40-54  → Needs Work
+0-39   → Poor</div>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Is my content sent to any server?</h3>
+        <p>Only to the Groq API for AI analysis (NLP keywords + suggestions). Your API key is stored locally only. We never see your content or API key.</p>
+        <h3>Which AI model does it use?</h3>
+        <p>ContentIQ uses <code class="inline-code">llama-3.3-70b-versatile</code> via Groq. This model is excellent for SEO analysis tasks.</p>
+        <h3>Can I audit any website?</h3>
+        <p>Yes — ContentIQ works on any webpage you can open in Chrome, including paywalled content you have access to.</p>
+        <h3>How accurate is the word count?</h3>
+        <p>Very accurate. ContentIQ clones the DOM, strips navigation/footer/sidebar noise, and counts only tokens containing at least one letter. It does NOT count UI text.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col"><div class="footer-logo"><div class="nav-logo-cube small">IQ</div><span>Content<strong>IQ</strong></span></div><p>AI-powered SEO content auditor.</p></div>
+      <div class="footer-col"><div class="footer-col-title">Product</div><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="docs.html">Docs</a></div>
+      <div class="footer-col"><div class="footer-col-title">Resources</div><a href="blog.html">Blog</a><a href="contact.html">Support</a></div>
+      <div class="footer-col"><div class="footer-col-title">Company</div><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 ContentIQ</span></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body></html>
